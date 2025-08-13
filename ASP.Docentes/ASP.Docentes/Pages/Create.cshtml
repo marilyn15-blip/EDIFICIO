@@ -1,0 +1,63 @@
+﻿@page
+@model ASP.Docentes.Pages.CreateModel
+@{
+    ViewData["Title"] = "Crear Docente";
+}
+
+<h1>Crear Docente</h1>
+
+<h4>Datos del Docente</h4>
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <!-- Nombre -->
+            <div class="form-group mb-3">
+                <label asp-for="Docente.Nombre" class="control-label"></label>
+                <span class="text-danger">*</span>
+                <input asp-for="Docente.Nombre" class="form-control" placeholder="Ingrese el nombre del docente" />
+                <span asp-validation-for="Docente.Nombre" class="text-danger"></span>
+            </div>
+
+            <!-- Correo -->
+            <div class="form-group mb-3">
+                <label asp-for="Docente.Correo" class="control-label"></label>
+                <span class="text-danger">*</span>
+                <input asp-for="Docente.Correo" class="form-control" placeholder="ejemplo@correo.com" />
+                <span asp-validation-for="Docente.Correo" class="text-danger"></span>
+            </div>
+
+            <!-- Facultad -->
+            <div class="form-group mb-3">
+                <label asp-for="Docente.Facultad" class="control-label"></label>
+                <span class="text-danger">*</span>
+                <input asp-for="Docente.Facultad" class="form-control" placeholder="Nombre de la facultad" />
+                <span asp-validation-for="Docente.Facultad" class="text-danger"></span>
+            </div>
+
+            <!-- Aula -->
+            <div class="form-group mb-3">
+                <label asp-for="Docente.AulaId" class="control-label"></label>
+                <select asp-for="Docente.AulaId" class="form-control" asp-items="ViewBag.AulaId">
+                    <option value="">Seleccione un aula</option>
+                </select>
+                <span asp-validation-for="Docente.AulaId" class="text-danger"></span>
+            </div>
+
+            <!-- Botones -->
+            <div class="form-group mt-4">
+                <input type="submit" value="Crear" class="btn btn-primary" />
+                <a asp-page="Index" class="btn btn-secondary">Volver a la lista</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
